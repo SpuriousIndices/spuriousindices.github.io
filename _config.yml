@@ -1,0 +1,18 @@
+# Site settings. Change these and every page updates.
+title: Your Name
+github_username: SpuriousIndices
+
+# Links in the top navigation bar, in order.
+# To add a page: create a new .html file (copy projects.html) and add it here.
+nav:
+  - title: Home
+    url: /
+  - title: My projects
+    url: /projects.html
+  - title: Projects I like
+    url: /liked.html
+  - title: Favorite sites
+    url: /sites.html
+
+exclude:
+  - README.md
