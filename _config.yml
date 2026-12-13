@@ -1,5 +1,7 @@
 # Site settings. Change these and every page updates.
-title: Your Name
+title: SpuriousIndices
+tagline: Interdimensional tinkerer · garage-lab experiments
+avatar: /assets/img/avatar.jpg
 github_username: SpuriousIndices
 
 # Links in the top navigation bar, in order.
