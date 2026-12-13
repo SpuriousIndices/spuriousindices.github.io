@@ -3,6 +3,7 @@
   Shared layout used by every page on the site.
   The header, navigation, view toggle and footer live here,
   so you only edit them once. Each page just supplies its own items.
+  Set `hero: true` in a page's front matter to show the big avatar portal (used on the home page).
 -->
 <html lang="en">
 <head>
@@ -10,6 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+  <meta name="theme-color" content="#0b0f1e">
+  <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }} · {{ site.title }}">
+  <meta property="og:image" content="{{ site.avatar | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     // Apply the saved list/grid choice before the page paints, to avoid a flicker.
@@ -17,9 +23,14 @@
   </script>
 </head>
 <body>
+  <div class="starfield" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img class="brand-avatar" src="{{ site.avatar | relative_url }}" alt="" width="40" height="40">
+        <span>{{ site.title }}</span>
+      </a>
       <nav class="site-nav" aria-label="Main">
         {% for link in site.nav %}
           {% assign active = false %}
@@ -32,24 +43,40 @@
   </header>
 
   <main class="wrap">
+    {% if page.hero %}
+    <section class="hero">
+      <div class="portal">
+        <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}'s avatar: a giant floating head in space" width="220" height="220">
+      </div>
+      <div class="hero-text">
+        {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+        <h1>{{ page.heading | default: page.title }}</h1>
+        {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+        <p class="tagline">{{ site.tagline }}</p>
+      </div>
+    </section>
+    <div class="page-head page-head--compact">
+      <span></span>
+      {% include view-toggle.html %}
+    </div>
+    {% else %}
     <div class="page-head">
       <div>
+        {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
         <h1>{{ page.heading | default: page.title }}</h1>
         {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
       </div>
-      <div class="view-toggle" role="group" aria-label="Layout">
-        <button type="button" data-view="grid" aria-label="Grid view">▦ Grid</button>
-        <button type="button" data-view="list" aria-label="List view">☰ List</button>
-      </div>
+      {% include view-toggle.html %}
     </div>
+    {% endif %}
 
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      © {{ 'now' | date: '%Y' }} {{ site.title }} ·
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <div class="wrap footer-inner">
+      <span>© {{ 'now' | date: '%Y' }} {{ site.title }} · Transmitting from dimension <span class="mono">C-{{ 'now' | date: '%j' }}</span></span>
+      <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
     </div>
   </footer>
 

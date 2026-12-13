@@ -6,14 +6,16 @@ Personal portfolio, built with GitHub Pages (Jekyll runs automatically, no setup
 
 | What | File |
 | --- | --- |
-| Site name, tagline, top navigation links | `_config.yml` |
-| Header, nav, list/grid toggle, footer (shared by every page) | `_layouts/default.html` |
+| Site name, tagline, avatar, top navigation links | `_config.yml` |
+| Header, nav, home-page portal hero, footer (shared by every page) | `_layouts/default.html` |
+| List/grid toggle buttons | `_includes/view-toggle.html` |
 | Colours, fonts, card styles | `assets/css/style.css` (colour variables at the top) |
 | Home page | `index.html` |
 | My projects | `projects.html` |
 | Projects I like | `liked.html` |
 | Favorite sites | `sites.html` |
-| Screenshots | `assets/img/` |
+| Screenshots, avatar (`avatar.jpg`) | `assets/img/` |
+| Browser tab icon | `favicon.png` |
 
 ## Add an item to a page
 
