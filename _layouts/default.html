@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Shared layout used by every page on the site.
+  The header, navigation, view toggle and footer live here,
+  so you only edit them once. Each page just supplies its own items.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    // Apply the saved list/grid choice before the page paints, to avoid a flicker.
+    document.documentElement.dataset.view = localStorage.getItem('view') || 'grid';
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Main">
+        {% for link in site.nav %}
+          {% assign active = false %}
+          {% if page.url == link.url %}{% assign active = true %}{% endif %}
+          {% if link.url == '/' and page.url == '/index.html' %}{% assign active = true %}{% endif %}
+          <a href="{{ link.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>{{ page.heading | default: page.title }}</h1>
+        {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      </div>
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button type="button" data-view="grid" aria-label="Grid view">▦ Grid</button>
+        <button type="button" data-view="list" aria-label="List view">☰ List</button>
+      </div>
+    </div>
+
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      © {{ 'now' | date: '%Y' }} {{ site.title }} ·
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
